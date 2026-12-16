@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0; url=/Geek-overdrive/" />
+    <script>
+      const base = '/Geek-overdrive/';
+      const route = window.location.pathname.startsWith(base)
+        ? window.location.pathname.slice(base.length)
+        : '';
+      window.location.replace(`${base}#/${route}${window.location.search}`);
+    </script>
+  </head>
+  <body></body>
+</html>

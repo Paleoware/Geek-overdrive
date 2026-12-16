@@ -1,3 +1,5 @@
+import { publicAsset } from './paths'
+
 export const gallery = [
   ['Shows en vivo', 'https://images.pexels.com/photos/19012053/pexels-photo-19012053.jpeg?auto=compress&cs=tinysrgb&w=1600', 'wide'],
   ['Cosplay en escena', 'https://images.pexels.com/photos/40358414/pexels-photo-40358414.jpeg?auto=compress&cs=tinysrgb&w=1200', 'tall'],
@@ -22,11 +24,11 @@ export const gallery = [
 ] as const
 
 export const videos = [
-  { src: '/videos_hero/13152379_3840_2160_30fps.mp4', portrait: false },
-  { src: '/videos_hero/14604410_1080_1920_60fps.mp4', portrait: true },
-  { src: '/videos_hero/14654322_2160_3840_30fps.mp4', portrait: true },
-  { src: '/videos_hero/14722256_2160_3840_60fps.mp4', portrait: true },
-  { src: '/videos_hero/17612391_3840_2160_30fps.mp4', portrait: false },
+  { src: publicAsset('videos_hero/13152379_3840_2160_30fps.mp4'), portrait: false },
+  { src: publicAsset('videos_hero/14604410_1080_1920_60fps.mp4'), portrait: true },
+  { src: publicAsset('videos_hero/14654322_2160_3840_30fps.mp4'), portrait: true },
+  { src: publicAsset('videos_hero/14722256_2160_3840_60fps.mp4'), portrait: true },
+  { src: publicAsset('videos_hero/17612391_3840_2160_30fps.mp4'), portrait: false },
 ] as const
 
 export const activities = [

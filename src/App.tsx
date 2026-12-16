@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { activities, gallery, vendors, videos } from "./data";
+import { baseUrl, publicAsset } from "./paths";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 type Modal = "tickets" | "social" | null;
@@ -196,7 +197,7 @@ function MapPage({ onHome }: { onHome: () => void }) {
     <div className="map-shell">
       <header className="site-header">
         <button className="wordmark map-wordmark" onClick={onHome}>
-          <img src="/logo.png" alt="GEEK OVERDRIVE" />
+          <img src={publicAsset("logo.png")} alt="GEEK OVERDRIVE" />
         </button>
         <nav>
           <button onClick={onHome}>Volver al evento</button>
@@ -237,7 +238,7 @@ function MapPage({ onHome }: { onHome: () => void }) {
         <section className="map-board">
           <div className="map-image-wrap">
             <img
-              src={`/maps/floor-${floor}.png`}
+              src={publicAsset(`maps/floor-${floor}.png`)}
               alt={`Mapa del piso ${floor}`}
             />
             {zones.map((zone, index) => (
@@ -347,7 +348,7 @@ function MapFooter({ onMap }: { onMap: () => void }) {
   return (
     <footer className="footer map-footer">
       <div>
-        <img src="/logo.png" alt="GEEK OVERDRIVE" className="footer-logo" />
+        <img src={publicAsset("logo.png")} alt="GEEK OVERDRIVE" className="footer-logo" />
         <p>
           Gaming · Anime · Comics · Pop Culture
           <br />
@@ -356,7 +357,7 @@ function MapFooter({ onMap }: { onMap: () => void }) {
       </div>
       <div className="footer-nav">
         <a
-          href="/"
+          href={baseUrl}
           onClick={(event) => {
             event.preventDefault();
             onMap();
@@ -364,10 +365,10 @@ function MapFooter({ onMap }: { onMap: () => void }) {
         >
           Home
         </a>
-        <a href="/#gallery">Galería</a>
-        <a href="/#activities">Actividades</a>
-        <a href="/#vendors">Stands</a>
-        <a href="/#about">About</a>
+        <a href={`${baseUrl}#gallery`}>Galería</a>
+        <a href={`${baseUrl}#activities`}>Actividades</a>
+        <a href={`${baseUrl}#vendors`}>Stands</a>
+        <a href={`${baseUrl}#about`}>About</a>
       </div>
       <div className="socials">
         <span>Seguinos en:</span>
@@ -481,7 +482,9 @@ export default function App() {
   const [modal, setModal] = useState<Modal>(null);
   const [menu, setMenu] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const [path, setPath] = useState(window.location.pathname);
+  const [path, setPath] = useState(() =>
+    window.location.hash === "#/mapa" ? "/mapa" : "/",
+  );
   useGSAP(
     () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -523,17 +526,22 @@ export default function App() {
     { scope: root },
   );
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname);
+    const onPop = () =>
+      setPath(window.location.hash === "#/mapa" ? "/mapa" : "/");
     window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    window.addEventListener("hashchange", onPop);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("hashchange", onPop);
+    };
   }, []);
   const goMap = () => {
-    window.history.pushState({}, "", "/mapa");
+    window.history.pushState({}, "", `${baseUrl}#/mapa`);
     setPath("/mapa");
     window.scrollTo(0, 0);
   };
   const goHome = () => {
-    window.history.pushState({}, "", "/");
+    window.history.pushState({}, "", baseUrl);
     setPath("/");
     window.scrollTo(0, 0);
   };
@@ -542,7 +550,7 @@ export default function App() {
     <div ref={root} className="site-shell">
       <header className="site-header">
         <a href="#top" className="wordmark" aria-label="GEEK OVERDRIVE inicio">
-          <img src="/logo.png" alt="GEEK OVERDRIVE" />
+          <img src={publicAsset("logo.png")} alt="GEEK OVERDRIVE" />
         </a>
         <button
           className="menu-button"
