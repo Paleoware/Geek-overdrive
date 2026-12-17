@@ -584,7 +584,11 @@ export default function App() {
         <section className="hero">
           <VideoRail />
           <div className="hero-copy">
-            <img className="hero-logo" src="/logo.png" alt="GEEK OVERDRIVE" />
+            <img
+              className="hero-logo"
+              src={publicAsset("logo.png")}
+              alt="GEEK OVERDRIVE"
+            />
             <div className="hero-panel">
               <div className="panel-label">FALTA PARA EL PRÓXIMO EVENTO</div>
               <Countdown />
@@ -723,7 +727,11 @@ export default function App() {
         </section>
         <footer className="footer">
           <div>
-            <img src="/logo.png" alt="GEEK OVERDRIVE" className="footer-logo" />
+            <img
+              src={publicAsset("logo.png")}
+              alt="GEEK OVERDRIVE"
+              className="footer-logo"
+            />
             <p>
               Gaming · Anime · Comics · Pop Culture
               <br />
